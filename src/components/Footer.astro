@@ -1,7 +1,48 @@
 ---
-
+const currentYear = new Date().getFullYear();
 ---
 
-<footer>
-    <p>This is a footer, I'll work on it later</p>
+<footer class="footer">
+    <span class="logo">Matheus_Dev</span>
+    
+    <span>&copy; {currentYear} Matheus Felipe. Built with Astro.</span>
+
+    <div class="links">
+        <a href="https://www.github.com/Matheus-Felipe-C" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/matheus-felipe-dev/" target="_blank">LinkedIn</a>
+        <a href="/blog">Blog</a>
+    </div>
 </footer>
+
+<style>
+    .footer {
+        display: flex;
+        justify-content: space-between;
+        padding: 1.5rem 0.5rem;
+        border-top: 1px solid var(--border);
+    }
+
+    span {
+        font-size: small;
+    }
+
+    .logo {
+        font-weight: 600;
+        text-transform: uppercase;  
+    }
+
+    .links {
+        display: flex;
+        gap: 8px;
+    }
+
+    .links a {
+        color: var(--text-secondary);
+        text-decoration: none;
+    }
+
+    .links a:hover {
+        color: var(--text-primary);
+        text-decoration: underline;
+    }
+</style>
