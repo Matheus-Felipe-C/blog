@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
 import { ArrowRight } from "@lucide/astro";
 
 const pageTitle = "Home Page";
@@ -36,53 +37,193 @@ const goal = 3;
 	</head>
 	<body>
 		<BaseLayout pageTitle={pageTitle}>
-			<section>
-				<h1>Building refined digital experiences through code.</h1>
-
-				<p>
-					I am a software engineer focused on functional minimalism
-					and technical precision. Currently specializing in
-					high-performance web systems and intuitive user interfaces.
-				</p>
-
-				<div>
-					<button>View portfolio</button>
-					<button>Read Blog</button>
+			<section class="hero">
+				<div class="hero-content">
+					<h1>Building refined digital experiences through code.</h1>
+	
+					<p>
+						I am a software engineer focused on functional minimalism
+						and technical precision. Currently specializing in
+						high-performance web systems and intuitive user interfaces.
+					</p>
+	
+					<div class="hero-buttons">
+						<Button variant="primary" label="View Portfolio" />
+						<Button variant="outline" label="Read Blog" />
+					</div>
 				</div>
 			</section>
 
-			<section>
-				<h2>Featured Work</h2>
+			<section class=featured-work>
+				<div class="section-header">
+					<h2>Featured Work</h2>
 
-				<div>
+					<span class="section-count">001 — 003</span>
+				</div>
+
+				<div class="project-grid">
 					<!-- Cards will be added here -->
 				</div>
 
-				<button>See more projects <ArrowRight size={18} /></button>
+				<div class="section-action">
+					<Button variant="outline" label="See more projects">
+						<ArrowRight size={18} />
+					</Button>
+				</div>
 			</section>
 
-			<section>
-				<h2>About me</h2>
+			<section class="about">
+				<div class="about-content">
+					<h2>About me</h2>
+	
+					<p>
+						I believe that software should be as invisible as it is
+						functional. My approach combines a deep understanding of
+						computer science fundamentals with an obsession for refined
+						aesthetics. With over two years of experience in full-stack
+						engineering, I help teams build robust products that stand
+						the test of time.
+					</p>
 
-				<p>
-					I believe that software should be as invisible as it is
-					functional. My approach combines a deep understanding of
-					computer science fundamentals with an obsession for refined
-					aesthetics. With over two years of experience in full-stack
-					engineering, I help teams build robust products that stand
-					the test of time.
-				</p>
-
-				<button>More about me</button>
+					<Button variant="primary" label="More about me" />
+				</div>
 			</section>
 
-			<section>
-				<h2>Recent Writing</h2>
+			<section class="writing">
+				<div class="section-header">
+					<h2>Recent Writing</h2>
+
+					<span class="section-count">001 — 003</span>
+				</div>
 				
-				<div>
+				<div class="article-list">
 					<!-- Add a basic list of 3 recent blogs here when I figure out how to do it lol. -->
 				</div>
 			</section>
 		</BaseLayout>
 	</body>
 </html>
+
+<style>
+
+	section {
+		width: 100%;
+	}
+
+	/* Hero */
+	.hero {
+		padding: 5rem 0 6rem;
+		max-width: 950px;
+	}
+
+	.hero h1 {
+		margin: 0;
+		font-size: 3rem;
+		line-height: 1.05;
+		letter-spacing: -0.04;
+	}
+
+	.hero p {
+		max-width: 560px;
+		margin: 1.5rem 0 0;
+		color: var(--text-secondary);
+		font-size: 1rem;
+		line-height: 1.7;
+	}
+
+	.hero-buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 2rem;
+	}
+
+	/* Section headers */
+	.section-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-bottom: 0.75rem;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.section-header h2 {
+		margin: 0;
+		font-size: 1.5rem;
+		letter-spacing: -0.02em;
+	}
+
+	.section-count,
+	.section-label {
+		color: var(--text-secondary);
+		font-size: 0.65rem;
+		letter-spacing: 0.15rem;
+		text-transform: uppercase;
+	}
+
+	/* Featured work */
+	.featured-work {
+		padding: 2rem 0 5rem;
+	}
+
+	.project-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1rem;
+		margin-top: 1.5rem;
+	}
+
+	.section-action {
+		display: flex;
+		justify-content: center;
+		margin-top: 2rem;
+	}
+
+	/* About */
+	.about {
+		padding: 4rem 0;
+		border-top: 1px solid var(--border);
+		border-bottom: 1px solid var(--border);
+	}
+
+	.about-content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		max-width: 650px;
+		margin: 0 auto;
+		text-align: center;
+	}
+
+	.about h2 {
+		margin: 0;
+		font-size: 1.5rem;
+	}
+
+	.about p {
+		margin: 1rem 0 2rem;
+		color: var(--text-secondary);
+		font-size: 0.95rem;
+		line-height: 1.7;
+	}
+
+	/* Recent writing */
+	.writing {
+		padding: 5rem 0;
+	}
+
+	.article-list {
+		border-bottom: 1px solid var(--border);
+	}
+
+	/* Responsivity */
+	@media screen and (min-width: 768px) {
+		.hero {
+			padding: 6rem 0 7rem;
+		}
+
+		.project-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+</style>
