@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { ArrowRight } from "@lucide/astro";
 
 const pageTitle = "Home Page";
 
@@ -35,41 +36,53 @@ const goal = 3;
 	</head>
 	<body>
 		<BaseLayout pageTitle={pageTitle}>
-			<h1>{pageTitle}</h1>
+			<section>
+				<h1>Building refined digital experiences through code.</h1>
 
-			<p>Here are a few facts about me:</p>
-			<ul>
-				<li>My name is {identity.firstName}.</li>
-				<li>
-					I live in {identity.country} and I work as a {
-						identity.occupation
-					}.
-				</li>
-				{
-					identity.hobbies.length >= 2 && (
-						<li>
-							Two of my hobbies are: {identity.hobbies[0]} and{" "}
-							{identity.hobbies[1]}
-						</li>
-					)
-				}
-			</ul>
-			<p>My skills are:</p>
-			<ul>
-				{skills.map((skill) => <li class="skill">{skill}</li>)}
-			</ul>
+				<p>
+					I am a software engineer focused on functional minimalism
+					and technical precision. Currently specializing in
+					high-performance web systems and intuitive user interfaces.
+				</p>
 
-			{happy && <p>I am happy to be learning Astro!</p>}
+				<div>
+					<button>View portfolio</button>
+					<button>Read Blog</button>
+				</div>
+			</section>
 
-			{finished && <p>I finished this tutorial!</p>}
+			<section>
+				<h2>Featured Work</h2>
 
-			{
-				goal === 3 ? (
-					<p>My goal is to finish in 3 days.</p>
-				) : (
-					<p>My goal is not 3 days.</p>
-				)
-			}
+				<div>
+					<!-- Cards will be added here -->
+				</div>
+
+				<button>See more projects <ArrowRight size={18} /></button>
+			</section>
+
+			<section>
+				<h2>About me</h2>
+
+				<p>
+					I believe that software should be as invisible as it is
+					functional. My approach combines a deep understanding of
+					computer science fundamentals with an obsession for refined
+					aesthetics. With over two years of experience in full-stack
+					engineering, I help teams build robust products that stand
+					the test of time.
+				</p>
+
+				<button>More about me</button>
+			</section>
+
+			<section>
+				<h2>Recent Writing</h2>
+				
+				<div>
+					<!-- Add a basic list of 3 recent blogs here when I figure out how to do it lol. -->
+				</div>
+			</section>
 		</BaseLayout>
 	</body>
 </html>
