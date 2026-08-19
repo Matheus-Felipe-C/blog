@@ -3,21 +3,48 @@ import "../styles/global.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import { ArrowRight } from "@lucide/astro";
+import FeaturedCard from "../components/FeaturedCard.astro";
 
 const pageTitle = "Home Page";
 
-const identity = {
-	firstName: "Matheus",
-	country: "Brazil",
-	occupation: "Fullstack Developer",
-	hobbies: ["gaming", "game development", "writing"],
-};
+const projects = [
+	{
+		title: "Aura Cloud",
+		description:
+			"A distributed infrastructure monitoring tool designed for low-latency feedback and real-time visualization.",
+		image: "/images/aura-cloud.jpg",
+		tags: ["TypeScript", "Rust", "WebGL"],
+	},
+	{
+		title: "Kernel CSS",
+		description:
+			"A utility-first CSS framework built specifically for design systems that prioritize mathematical rhythm and typography.",
+		image: "/images/kernel-css.jpg",
+		tags: ["PostCSS", "Framework"],
+	},
+	{
+		title: "Lexicon v2",
+		description:
+			"An open-source markdown editor focused on distraction-free writing and Git-based version control integration.",
+		image: "/images/lexicon.jpg",
+		tags: ["React", "Electron"],
+	},
+];
 
-const skills = ["HTML", "CSS", "JavaScript", "React", "Vue", "Laravel", "PHP"];
-
-const happy = true;
-const finished = false;
-const goal = 3;
+const articles = [
+	{
+		date: "March 12, 2024",
+		title: "The Case for Static Typing in Dynamic Teams",
+	},
+	{
+		date: "February 28, 2024",
+		title: "Refactoring for Readability: A Practical Guide",
+	},
+	{
+		date: "January 15, 2024",
+		title: "Why I Switched to a Minimalist Tech Stack",
+	},
+];
 ---
 
 <html lang="en">
@@ -62,7 +89,14 @@ const goal = 3;
 				</div>
 
 				<div class="project-grid">
-					<!-- Cards will be added here -->
+					{projects.map((project) => (
+						<FeaturedCard 
+							title={project.title} 
+							imgURL={project.image}
+							description={project.description}
+							tags={project.tags}
+						/>
+					))}
 				</div>
 
 				<div class="section-action">

@@ -1,0 +1,28 @@
+---
+interface Props {
+    title: string,
+    imgURL: string,
+    description: string,
+    tags: string[],
+    
+}
+const {title, imgURL, description, tags} = Astro.props;
+---
+
+<article class="project-card">
+    <img src={imgURL} alt={title} />
+
+    <div class="project-content">
+        <h3>{title}</h3>
+
+        <p>{description}</p>
+
+        <div class="project-tags">
+            {
+                tags.map((tag) => (
+                    <span>{tag}</span>
+                ))
+            }
+        </div>
+    </div>
+</article>
