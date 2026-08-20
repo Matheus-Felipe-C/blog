@@ -52,4 +52,5 @@ Caso tenha dúvidas sobre esta Política de Privacidade ou sobre o funcionamento
 email: matheusfelipedof@gmail.com
 
 Responsável pelo aplicativo: Matheus Felipe de Oliveira Ferreira
+
 Aplicativo: Compilai
